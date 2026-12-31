@@ -4,6 +4,10 @@ An instruction can finish before an older one. When is it allowed to update the 
 
 This standalone RTL example isolates the retirement logic from my out-of-order RISC-V project. It accepts one destination per cycle, captures 32-bit results by tag and retires the oldest completed entry first. The [project overview](https://saicharan-silicon-portfolio.github.io/#projects) covers the wider CPU design. This repository implements the reorder buffer only.
 
+![x6 completes before x5. After a one-cycle stall the buffer retires x5 through x9 in order.](docs/retirement.svg)
+
+Each column shows the signals just before a rising edge in the Icarus Verilog trace. The blue cells mark accepted results. Green cells mark transfers when both `retire_valid` and `retire_ready` are high. At step 5, the buffer ignores a second write to x5 and holds the first result.
+
 ## Datapath
 
 ```mermaid
