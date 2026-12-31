@@ -1,0 +1,16 @@
+*.vvp
+*.vcd
+*.fst
+*.wdb
+*.jou
+*.log
+*.str
+*.xpr
+*.runs/
+*.sim/
+.Xil/
+build/
+obj_dir/
+.vscode/
+.DS_Store
+.env
