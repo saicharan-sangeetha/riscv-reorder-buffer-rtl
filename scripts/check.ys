@@ -1,0 +1,5 @@
+read_verilog rtl/reorder_buffer.v
+hierarchy -check -top reorder_buffer
+synth -top reorder_buffer
+check -assert
+stat
